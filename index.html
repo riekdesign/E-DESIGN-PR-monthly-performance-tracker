@@ -72,6 +72,10 @@ code{word-break:break-all}
 .scroll,.scroll *{overflow-wrap:normal}
 .hd label.f,.hd input[type=month]{min-width:0;max-width:100%}
 @media (max-width:560px){.wrap{padding-top:calc(env(safe-area-inset-top,0px) + 40px)}.hd input[type=month]{width:100%;display:block}.hd .lang{margin-top:2px}}
+header>*,.hd,.hd>*{min-width:0;max-width:100%}
+input[type=month]{-webkit-appearance:none;appearance:none;min-height:38px;min-width:0;max-width:100%;box-sizing:border-box}
+input[type=month]::-webkit-date-and-time-value{text-align:left;min-width:0}
+@media (max-width:560px){header>div,.hd{width:100%}.hd input[type=month],.ctl input[type=month]{width:100%;display:block}}
 @media print{:root{--bg:#fff;--panel:#fff;--ink:#14213D;--mute:#5B6678;--line:#D5DAE1;--hit:#237A4B;--hitbg:#DDF1E5;--near:#8A5A00;--nearbg:#FBEBC8;--miss:#B23A26;--missbg:#F9DDD7;--none:#6B7385;--nonebg:#E4E8EE}nav,.noprint,.hd{display:none}.panel{break-inside:avoid}}
 </style>
 </head>
