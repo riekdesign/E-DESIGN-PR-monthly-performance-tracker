@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>E-DESIGN PR Monthly Performance Tracker</title>
+<meta name="claude:search" content="A bilingual (English and Japanese) PR performance tracker for E-DESIGN. You enter or import audience, reach and engagement numbers each month for the website, Facebook, Instagram, X and YouTube, pick any two time periods to compare, and see growth percentages, a month-by-month growth table and chart, and whether each KPI target was reached. Dark grey marketing scorecard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#242424;--panel:#2F2F2F;--ink:#FFFFFF;--mute:#BDBDBD;--line:#474747;--accent:#5CC8CA;--hit:#7EDDA6;--hitbg:#1F4030;--near:#F4CB78;--nearbg:#4A3A14;--miss:#FF9C88;--missbg:#4D2620;--none:#C4C4C4;--nonebg:#3D3D3D;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Instrument Sans",system-ui,-apple-system,"Hiragino Sans","Yu Gothic","Noto Sans JP","Segoe UI",sans-serif;line-height:1.55;font-size:15px}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 56px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+.brand{font-family:"Arial Black","Arial Bold",Arial,sans-serif;font-weight:900;font-size:20px;letter-spacing:.02em;margin-bottom:8px}
+.hd{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.lang{display:flex;font-size:12px}
+.lang button{background:none;border:0;padding:4px 8px;cursor:pointer;color:var(--mute);font-weight:500}
+.lang button+button{border-left:1px solid var(--line)}
+.lang button[aria-pressed=true]{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+h1{font-size:26px;line-height:1.2;margin:0;font-weight:700}
+h2{font-size:18px;margin:0 0 10px;font-weight:600}
+.sub{color:var(--mute);margin:4px 0 0}
+label.f{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:2px}
+input,textarea,button,select{font:inherit;color:var(--ink)}
+input[type=month],input[type=number],textarea,select{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 9px}
+input[type=number]{width:120px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:18px;overflow-x:auto}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:9px 14px;cursor:pointer;color:var(--mute);font-weight:500;white-space:nowrap}
+nav button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;margin-bottom:16px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.say{font-size:19px;line-height:1.5;margin:0}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap}
+.hit{background:var(--hitbg);color:var(--hit)}.near{background:var(--nearbg);color:var(--near)}.miss{background:var(--missbg);color:var(--miss)}.none{background:var(--nonebg);color:var(--none)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}
+th{font-weight:600;color:var(--mute);font-size:13px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.c{text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.pl{font-weight:600}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+.bars .row{display:grid;grid-template-columns:120px 1fr 80px;gap:10px;align-items:center;margin:9px 0}
+.track{position:relative;height:16px;background:var(--nonebg);border-radius:4px}
+.fill{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.tick{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.legend{font-size:13px;color:var(--mute);margin-top:6px}
+.legend span{margin-right:14px;white-space:nowrap}
+ul.ins,ol.st{margin:0;padding-left:20px}ul.ins li,ol.st li{margin:5px 0}
+details summary{cursor:pointer;font-weight:600}
+dl{margin:8px 0 0}dt{font-weight:600;margin-top:6px}dd{margin:0;color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:6px;padding:8px 14px;cursor:pointer;font-weight:600}
+.btn.alt{background:none;color:var(--ink);border:1px solid var(--line)}
+textarea{width:100%;min-height:90px;font-family:inherit}
+textarea#csv{min-height:150px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+.msg{color:var(--mute);font-size:14px;min-height:20px}
+.empty{color:var(--mute)}
+.ctl label.f{flex:1 1 220px;min-width:0}
+.ctl select,.ctl input[type=month],.hd input[type=month]{width:100%;max-width:100%;min-width:0}
+select{text-overflow:ellipsis}
+@media (max-width:560px){.bars .row{grid-template-columns:90px 1fr 64px}.say{font-size:17px}h1{font-size:22px}.wrap{padding:16px 12px 48px}header{flex-direction:column;align-items:stretch}.hd{width:100%;align-items:stretch}.hd .lang{align-self:flex-end}.hd label.f{width:100%}.ctl{flex-direction:column;align-items:stretch}.ctl label.f{flex:none;width:100%}.panel{padding:12px}.btns .btn{flex:1 1 auto}}
+@media (prefers-reduced-motion:no-preference){.fill{transition:width .4s}}
+@media print{:root{--bg:#fff;--panel:#fff;--ink:#14213D;--mute:#5B6678;--line:#D5DAE1;--hit:#237A4B;--hitbg:#DDF1E5;--near:#8A5A00;--nearbg:#FBEBC8;--miss:#B23A26;--missbg:#F9DDD7;--none:#6B7385;--nonebg:#E4E8EE}nav,.noprint,.hd{display:none}.panel{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div><div class="brand">E-DESIGN</div><h1 id="h1"></h1><p class="sub" id="sub"></p></div>
+<div class="hd">
+<div class="lang" id="lang" role="group"><button data-act="lang" data-lang="en">ENG</button><button data-act="lang" data-lang="ja">JP</button></div>
+<label class="f"><span id="lblMonth"></span><input type="month" id="month"></label>
+</div>
+</header>
+<nav role="tablist" id="tabs">
+<button role="tab" data-tab="dash"></button>
+<button role="tab" data-tab="enter"></button>
+<button role="tab" data-tab="goals"></button>
+<button role="tab" data-tab="data"></button>
+</nav>
+<main id="view"></main>
+</div>
+<script>
+var L='en';
+function T(e,j){return L==='ja'?j:e}
+function N(x){return L==='ja'?x[1]:x[0]}
+var PL=[
+{id:'web',name:['Website','ウェブサイト'],c:'#0F9D8A',lab:[['Visitors','訪問者数'],['Page views','ページビュー数'],['Engaged sessions','エンゲージメントのあったセッション数']]},
+{id:'fb',name:['Facebook','Facebook'],c:'#3B5FC4',lab:[['Followers','フォロワー数'],['Reach','リーチ数'],['Engagements','エンゲージメント数']]},
+{id:'ig',name:['Instagram','Instagram'],c:'#C2417A',lab:[['Followers','フォロワー数'],['Reach','リーチ数'],['Engagements','エンゲージメント数']]},
+{id:'x',name:['X','X'],c:'#8C96A8',lab:[['Followers','フォロワー数'],['Impressions','インプレッション数'],['Engagements','エンゲージメント数']]},
+{id:'yt',name:['YouTube','YouTube'],c:'#C8442F',lab:[['Subscribers','登録者数'],['Views','再生回数'],['Watch hours','視聴時間']]}];
+var K=['a','r','e'];
+function KN(k){return {a:T('Audience','オーディエンス'),r:T('Reach','リーチ'),e:T('Engagement','エンゲージメント')}[k]}
+var S={data:{},goals:{},notes:{},month:'',lang:'',cmp:{preset:'m1',c:['','','','']}},tab='dash',msg='',clearArm=false;
+PL.forEach(function(p){S.goals[p.id]={a:5,r:5,e:5}});
+
+function load(){try{var j=localStorage.getItem('pr-tracker-v2')||localStorage.getItem('pr-tracker-v1');if(j){var o=JSON.parse(j);if(o&&o.data){S.data=o.data;if(o.notes)S.notes=o.notes;if(o.cmp)S.cmp=o.cmp;if(o.lang)S.lang=o.lang;if(o.goals)PL.forEach(function(p){if(o.goals[p.id])S.goals[p.id]=o.goals[p.id]})}}}catch(e){}}
+function save(){try{localStorage.setItem('pr-tracker-v2',JSON.stringify({data:S.data,goals:S.goals,notes:S.notes,cmp:S.cmp,lang:S.lang}))}catch(e){}}
+function add(m,n){var y=+m.slice(0,4),o=+m.slice(5,7)-1+n;y+=Math.floor(o/12);o=((o%12)+12)%12;return y+'-'+String(o+1).padStart(2,'0')}
+function rng(f,t){var o=[],m=f;if(!f||!t)return o;while(m<=t&&o.length<120){o.push(m);m=add(m,1)}return o}
+function loc(){return L==='ja'?'ja-JP':'en-US'}
+function mn(m){return new Date(+m.slice(0,4),+m.slice(5,7)-1,1).toLocaleString(loc(),{month:'short',year:'numeric'})}
+function pn(r){return r[0]===r[1]?mn(r[0]):mn(r[0])+T(' to ',' ～ ')+mn(r[1])}
+function nm(p,i){return L==='ja'?N(p.name)+'の'+N(p.lab[i]):N(p.name)+' '+N(p.lab[i]).toLowerCase()}
+function per(){var M=S.month,c=S.cmp,x=c.preset;
+ if(x==='custom')return {a:[c.c[0],c.c[1]],b:[c.c[2],c.c[3]]};
+ if(x==='m1')return {a:[add(M,-1),add(M,-1)],b:[M,M]};
+ if(x==='m3')return {a:[add(M,-5),add(M,-3)],b:[add(M,-2),M]};
+ if(x==='m6')return {a:[add(M,-11),add(M,-6)],b:[add(M,-5),M]};
+ return {a:[add(M,-12),add(M,-12)],b:[M,M]}}
+function get(m,p,k){var v=S.data[m]&&S.data[m][p]&&S.data[m][p][k];return (v===undefined||v===null||v==='')?null:+v}
+function pv(p,k,r){var vs=rng(r[0],r[1]).map(function(m){return get(m,p,k)}).filter(function(v){return v!==null});if(!vs.length)return null;return k==='a'?vs[vs.length-1]:vs.reduce(function(a,b){return a+b},0)/vs.length}
+function gr(c,p){return (c!==null&&p!==null&&p>0)?(c-p)/p*100:null}
+function st(g,t){if(g===null)return 'none';if(g>=t)return 'hit';if(t>0&&g>=t*0.7)return 'near';return 'miss'}
+function LBL(s){return {hit:T('Target reached','目標達成'),near:T('Close to target','目標に近い'),miss:T('Below target','目標未達'),none:T('Not enough data','データ不足')}[s]}
+function f(n){return n===null?'–':Math.round(n).toLocaleString('en-US')}
+function pc(g){return g===null?'–':(g>0?'+':'')+g.toFixed(1)+'%'}
+function pill(s){return '<span class="pill '+s+'">'+LBL(s)+'</span>'}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function avg(a){return a.length?a.reduce(function(x,y){return x+y},0)/a.length:null}
+
+function calc(){
+ var P=per(),rows=[],hit=0,tot=0,gs=[];
+ PL.forEach(function(p){
+  var ms=K.map(function(k,i){var b=pv(p.id,k,P.b),a=pv(p.id,k,P.a),g=gr(b,a),t=+S.goals[p.id][k],s=st(g,t);
+   if(g!==null){tot++;gs.push(g);if(s==='hit')hit++}return {i:i,lab:N(p.lab[i]),a:a,b:b,g:g,t:t,s:s}});
+  var av=avg(ms.filter(function(x){return x.g!==null}).map(function(x){return x.g})),tg=avg(ms.map(function(x){return x.t}));
+  rows.push({p:p,ms:ms,avg:av,tg:tg,s:st(av,tg)});
+ });
+ return {P:P,rows:rows,hit:hit,tot:tot,all:avg(gs)};
+}
+function mm(){
+ var rows=[];Object.keys(S.data).sort().forEach(function(m){var pm=add(m,-1);if(!S.data[pm])return;
+  var r=PL.map(function(p){var g=K.map(function(k){return gr(get(m,p.id,k),get(pm,p.id,k))}).filter(function(x){return x!==null});
+   return g.length?{g:avg(g),t:avg(K.map(function(k){return +S.goals[p.id][k]}))}:null});
+  rows.push({m:m,r:r})});
+ return rows.slice(-12);
+}
+function chart(rows){
+ if(rows.length<2)return '';
+ var W=640,H=230,L0=44,R=12,Tp=12,B=28,all=[];
+ rows.forEach(function(x){x.r.forEach(function(o){if(o)all.push(o.g)})});
+ if(!all.length)return '';
+ var lo=Math.min(0,Math.min.apply(null,all)),hi=Math.max(0,Math.max.apply(null,all));if(hi-lo<1)hi=lo+1;
+ var pad=(hi-lo)*.1;if(lo<0)lo-=pad;hi+=pad;
+ function X(i){return L0+i*(W-L0-R)/(rows.length-1)}function Y(v){return Tp+(hi-v)/(hi-lo)*(H-Tp-B)}
+ var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+T('Average growth per month for each platform','プラットフォーム別の月ごとの平均成長率')+'" style="width:100%;height:auto">';
+ [lo<0?lo:null,0,hi].forEach(function(v){if(v===null)return;s+='<line x1="'+L0+'" x2="'+(W-R)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" style="stroke:var(--line)" stroke-width="'+(v===0?1.5:1)+'"/><text x="'+(L0-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="11" style="fill:var(--mute)">'+v.toFixed(0)+'%</text>'});
+ PL.forEach(function(p,j){var d='',c='';
+  rows.forEach(function(x,i){var o=x.r[j];if(o){d+=(d?'L':'M')+X(i).toFixed(1)+' '+Y(o.g).toFixed(1);c+='<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(o.g).toFixed(1)+'" r="3" fill="'+p.c+'"/>'}});
+  s+='<path d="'+d+'" fill="none" stroke="'+p.c+'" stroke-width="2"/>'+c});
+ rows.forEach(function(x,i){s+='<text x="'+X(i)+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" style="fill:var(--mute)">'+new Date(+x.m.slice(0,4),+x.m.slice(5,7)-1,1).toLocaleString(loc(),{month:'short'})+'</text>'});
+ return s+'</svg><div class="legend">'+PL.map(function(p){return '<span><span class="dot" style="background:'+p.c+'"></span>'+N(p.name)+'</span>'}).join('')+'</div>';
+}
+
+function dash(){
+ var r=calc(),P=r.P,h='';
+ var pre=[['m1',T('This month with last month','今月と先月')],['m3',T('Last 3 months with the 3 months before','直近3か月とその前の3か月')],['m6',T('Last 6 months with the 6 months before','直近6か月とその前の6か月')],['yoy',T('This month with the same month last year','今月と昨年の同じ月')],['custom',T('Choose my own periods','期間を自分で選ぶ')]];
+ var sel='<div class="panel noprint"><div class="ctl"><label class="f">'+T('Compare','比較')+'<select id="preset">'+pre.map(function(o){return '<option value="'+o[0]+'"'+(S.cmp.preset===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></label>';
+ if(S.cmp.preset==='custom')sel+=[T('Earlier period: from','前の期間：開始'),T('to','終了'),T('Later period: from','後の期間：開始'),T('to','終了')].map(function(l,i){return '<label class="f">'+l+'<input type="month" data-c="'+i+'" value="'+esc(S.cmp.c[i])+'"></label>'}).join('');
+ sel+='</div><p class="sub" style="margin-top:8px">'+T('Growth means how much the later period went up or down compared with the earlier one. “This month” is the Latest month at the top of the page.','成長率とは、後の期間が前の期間と比べてどれだけ増減したかを表します。「今月」はページ上部の「最新の月」で選んだ月です。')+'</p></div>';
+ h+=sel;
+ if(!r.tot){return h+'<div class="panel"><h2>'+T('Nothing to compare yet','まだ比較できるデータがありません')+'</h2><p class="empty">'+T('Both periods need numbers: ','両方の期間に数値が必要です：')+'<b>'+pn(P.a)+'</b> / <b>'+pn(P.b)+'</b></p><ol class="st"><li>'+T('Open <b>Enter numbers</b> and type in each month’s figures from your dashboards.','<b>数値を入力</b>を開き、各ダッシュボードの月ごとの数値を入力します。')+'</li><li>'+T('Open <b>Targets</b> and set how much growth you want.','<b>目標</b>を開き、希望する成長率を設定します。')+'</li><li>'+T('Come back here, choose the periods to compare, and read the results.','ここに戻って比較する期間を選び、結果を確認します。')+'</li></ol><div class="btns"><button class="btn" data-act="tab-enter">'+T('Enter numbers','数値を入力')+'</button><button class="btn alt" data-act="sample">'+T('See an example with sample data','サンプルデータで見てみる')+'</button></div></div>'}
+ var up=r.all>=0;
+ h+='<div class="panel"><p class="say">'+(L==='ja'?'<b>'+pn(P.b)+'</b>を<b>'+pn(P.a)+'</b>と比べると、全チャネルの平均は<b>'+Math.abs(r.all).toFixed(1)+'%'+(up?'成長':'減少')+'</b>しました。<b>'+r.tot+'件中'+r.hit+'件</b>の目標を達成しました。':'Comparing <b>'+pn(P.b)+'</b> with <b>'+pn(P.a)+'</b>, your channels on average <b>'+(up?'grew':'shrank')+' '+Math.abs(r.all).toFixed(1)+'%</b>. <b>'+r.hit+' of '+r.tot+'</b> targets were reached.')+'</p></div>';
+ var mx=10;r.rows.forEach(function(x){if(x.avg!==null)mx=Math.max(mx,x.avg);mx=Math.max(mx,x.tg)});mx*=1.15;
+ h+='<div class="panel bars"><h2>'+T('Which platform grew most?','どのプラットフォームが最も成長した？')+'</h2>';
+ r.rows.forEach(function(x){var w=x.avg===null?0:Math.max(0,x.avg)/mx*100;
+  h+='<div class="row"><div class="pl"><span class="dot" style="background:'+x.p.c+'"></span>'+N(x.p.name)+'</div><div class="track"><div class="fill" style="width:'+w+'%;background:'+x.p.c+'"></div><div class="tick" style="left:'+(x.tg/mx*100)+'%"></div></div><div style="text-align:right"><b>'+pc(x.avg)+'</b></div></div>'});
+ h+='<div class="legend">'+T('The white line is the target. A bar that passes it means the goal was met.','白い線が目標です。棒が線を超えていれば目標達成です。')+'</div></div>';
+ h+='<div class="panel"><h2>'+T('Every number in detail','すべての数値の詳細')+'</h2><div class="scroll"><table><thead><tr><th>'+T('Platform and number','プラットフォームと指標')+'</th><th class="n">'+esc(pn(P.a))+'</th><th class="n">'+esc(pn(P.b))+'</th><th class="n">'+T('Growth','成長率')+'</th><th class="n">'+T('Target','目標')+'</th><th>'+T('Result','結果')+'</th></tr></thead><tbody>';
+ r.rows.forEach(function(x){x.ms.forEach(function(y,i){
+  h+='<tr><td>'+(i===0?'<span class="dot" style="background:'+x.p.c+'"></span><span class="pl">'+N(x.p.name)+'</span> · ':'<span style="padding-left:17px"></span>')+esc(y.lab)+'</td><td class="n">'+f(y.a)+'</td><td class="n">'+f(y.b)+'</td><td class="n"><b>'+pc(y.g)+'</b></td><td class="n">'+pc(y.t)+'</td><td>'+pill(y.s)+'</td></tr>'})});
+ h+='</tbody></table></div><p class="legend">'+T('Followers, subscribers and visitors show the latest month of each period. Reach, views and engagement show the monthly average, so periods of different length can be compared fairly.','フォロワー・登録者・訪問者は各期間の最新月の数値、リーチ・再生数・エンゲージメントは月平均を表示します。これにより、長さの異なる期間も公平に比較できます。')+'</p></div>';
+ var rows=mm();
+ if(rows.length){
+  h+='<div class="panel"><h2>'+T('Growth month by month','月ごとの成長率')+'</h2><p class="sub" style="margin:0 0 8px">'+T('Each month compared with the month before. Green means the target was reached.','各月を前の月と比較しています。緑は目標達成です。')+'</p><div class="scroll"><table><thead><tr><th>'+T('Month','月')+'</th>'+PL.map(function(p){return '<th class="n">'+N(p.name)+'</th>'}).join('')+'<th class="n">'+T('All','全体')+'</th></tr></thead><tbody>';
+  rows.slice().reverse().forEach(function(x){var ok=x.r.filter(function(o){return o}),ga=ok.length?avg(ok.map(function(o){return o.g})):null,ta=ok.length?avg(ok.map(function(o){return o.t})):0;
+   h+='<tr><td class="pl">'+mn(x.m)+'</td>'+x.r.map(function(o){return o?'<td class="c '+st(o.g,o.t)+'">'+pc(o.g)+'</td>':'<td class="c none">–</td>'}).join('')+'<td class="c '+st(ga,ta)+'">'+pc(ga)+'</td></tr>'});
+  h+='</tbody></table></div>'+chart(rows)+'</div>';
+ }
+ var ins=[],all=[],ja=L==='ja',sep=ja?'、':', ';
+ r.rows.forEach(function(x){x.ms.forEach(function(y){if(y.g!==null)all.push({n:esc(nm(x.p,y.i)),g:y.g,s:y.s,t:y.t})})});
+ all.sort(function(a,b){return b.g-a.g});
+ var pr=r.rows.filter(function(x){return x.avg!==null}).sort(function(a,b){return b.avg-a.avg});
+ if(pr.length>1){var A=pr[0],Z=pr[pr.length-1];ins.push(ja?'<b>'+N(A.p.name)+'</b>が最も成長しました（'+pc(A.avg)+'）。<b>'+N(Z.p.name)+'</b>の成長が最も小さくなりました（'+pc(Z.avg)+'）。':'<b>'+N(A.p.name)+'</b> grew the most ('+pc(A.avg)+'). <b>'+N(Z.p.name)+'</b> grew the least ('+pc(Z.avg)+').')}
+ if(all.length)ins.push(ja?'最も良かった結果：'+all[0].n+'（'+pc(all[0].g)+'）。':'Best single result: '+all[0].n+' at '+pc(all[0].g)+'.');
+ var miss=all.filter(function(a){return a.s==='miss'});
+ ins.push(miss.length?(ja?'要注意：'+miss.map(function(a){return a.n+'（'+pc(a.g)+'、目標'+pc(a.t)+'）'}).join('、')+'。':'Needs attention: '+miss.map(function(a){return a.n+' ('+pc(a.g)+', target '+pc(a.t)+')'}).join('; ')+'.'):T('Nothing is far below target.','目標を大きく下回る項目はありません。'));
+ var neg=all.filter(function(a){return a.g<0});
+ if(neg.length)ins.push((ja?'減少：':'Went down: ')+neg.map(function(a){return a.n}).join(sep)+(ja?'。':'.'));
+ h+='<div class="panel"><h2>'+T('What stands out','注目ポイント')+'</h2><ul class="ins"><li>'+ins.join('</li><li>')+'</li></ul></div>';
+ var nt=rng(P.b[0],P.b[1]).filter(function(m){return S.notes[m]});
+ if(nt.length)h+='<div class="panel"><h2>'+T('Notes from the later period','後の期間のメモ')+'</h2><ul class="ins">'+nt.map(function(m){return '<li><b>'+mn(m)+':</b> '+esc(S.notes[m])+'</li>'}).join('')+'</ul></div>';
+ h+='<details class="panel noprint"><summary>'+T('How to read this page','このページの見方')+'</summary><dl><dt>'+KN('a')+'</dt><dd>'+T('How many people follow you or visit: followers, subscribers, website visitors.','フォローまたは訪問している人の数：フォロワー、登録者、ウェブサイト訪問者。')+'</dd><dt>'+KN('r')+'</dt><dd>'+T('How many people saw your content: reach, impressions, views, page views.','コンテンツを見た人の数：リーチ、インプレッション、再生回数、ページビュー。')+'</dd><dt>'+KN('e')+'</dt><dd>'+T('How many people did something: likes, comments, shares, clicks, watch hours.','何らかの反応をした人の数：いいね、コメント、シェア、クリック、視聴時間。')+'</dd><dt>'+T('Target reached, close, below','目標達成・目標に近い・目標未達')+'</dt><dd>'+T('Reached means growth is at or above your target. Close means at least 70% of the target. Below means less than that.','目標達成は成長率が目標以上。目標に近いは目標の70%以上。目標未達はそれ未満です。')+'</dd></dl></details>';
+ return h;
+}
+
+var draft=null,confirming=false;
+function hasSaved(m){return PL.some(function(p){return K.some(function(k){return get(m,p.id,k)!==null})})}
+function startDraft(){if(draft)return;draft={month:S.month,vals:{},note:S.notes[S.month]||''};PL.forEach(function(p){draft.vals[p.id]={};K.forEach(function(k){var v=get(S.month,p.id,k);draft.vals[p.id][k]=v===null?'':v})})}
+function changes(){var o=[];if(!draft)return o;
+ PL.forEach(function(p){K.forEach(function(k,i){var a=get(S.month,p.id,k),b=draft.vals[p.id][k]===''?null:+draft.vals[p.id][k];if(a!==b)o.push({n:nm(p,i),a:a,b:b})})});
+ if((S.notes[S.month]||'')!==draft.note)o.push({n:T('Notes changed','メモを変更しました'),note:true});
+ return o}
+function enter(){
+ var M=S.month,saved=hasSaved(M),locked=saved&&!draft,ch=changes(),h='',dis=locked?' disabled':'';
+ if(msg)h+='<div class="panel">'+esc(msg)+'</div>';
+ if(confirming&&draft&&ch.length){
+  h+='<div class="panel" role="alertdialog" style="border-color:var(--near)"><h2>'+(saved?T('Are you sure you want to change these numbers?','数値を変更してもよろしいですか？'):T('Save these numbers?','この数値を保存しますか？'))+'</h2><p class="sub" style="margin:0 0 8px">'+(saved?T('The saved numbers for '+mn(M)+' will be replaced with the ones below.',mn(M)+'の保存済みの数値は、以下の内容に置き換わります。'):T('These will be saved for '+mn(M)+'.',mn(M)+'の数値として保存されます。'))+'</p><ul class="ins">'+ch.map(function(c){return '<li>'+esc(c.n)+(c.note?'':': '+f(c.a)+' → '+f(c.b))+'</li>'}).join('')+'</ul><div class="btns"><button class="btn" data-act="confirm-save">'+T('Yes, save','はい、保存します')+'</button><button class="btn alt" data-act="cancel-confirm">'+T('No, keep editing','いいえ、編集を続けます')+'</button></div></div>';
+ }
+ h+='<div class="panel"><h2>'+T('Numbers for ','数値：')+esc(mn(M))+(locked?' <span class="pill hit">'+T('Saved','保存済み')+'</span>':'')+'</h2><p class="sub" style="margin:0 0 10px">'+(locked?T('These numbers are saved and locked. Click Edit numbers to change them.','この数値は保存済みでロックされています。変更するには「数値を編集」を押してください。'):T('Type the numbers from each platform’s dashboard, then click Save numbers. Nothing is stored until you confirm.','各プラットフォームのダッシュボードの数値を入力し、「数値を保存」を押してください。確認するまで保存されません。'))+'</p><div class="scroll"><table><thead><tr><th>'+T('Platform','プラットフォーム')+'</th><th>'+KN('a')+'</th><th>'+KN('r')+'</th><th>'+KN('e')+'</th></tr></thead><tbody>';
+ PL.forEach(function(p){
+  h+='<tr><td><span class="dot" style="background:'+p.c+'"></span><span class="pl">'+N(p.name)+'</span></td>';
+  K.forEach(function(k,i){var v=draft?draft.vals[p.id][k]:get(M,p.id,k);h+='<td><input type="number" min="0" step="any"'+dis+' aria-label="'+esc(nm(p,i))+'" data-in="'+p.id+'|'+k+'" value="'+(v===null||v===''?'':v)+'"><div class="sub" style="font-size:12px;margin:2px 0 0">'+esc(N(p.lab[i]))+'</div></td>'});
+  h+='</tr>'});
+ h+='</tbody></table></div></div><div class="panel"><h2>'+T('Notes for ','メモ：')+esc(mn(M))+'</h2><p class="sub" style="margin:0 0 8px">'+T('Write what happened: campaigns, press events, a crisis. Notes appear in the results to explain jumps and drops.','キャンペーン、プレスイベント、トラブルなど、その月に起きたことを書いてください。メモは結果画面に表示され、増減の理由の説明に役立ちます。')+'</p><textarea data-note="1"'+dis+' aria-label="'+T('Notes for this month','今月のメモ')+'">'+esc(draft?draft.note:(S.notes[M]||''))+'</textarea></div>';
+ h+='<div class="btns">'+(locked?'<button class="btn" data-act="edit">'+T('Edit numbers','数値を編集')+'</button>':'<button class="btn" data-act="save">'+T('Save numbers','数値を保存')+'</button>'+(saved?'<button class="btn alt" data-act="discard">'+T('Discard changes','変更を破棄')+'</button>':''))+'</div>';
+ return h;
+}
+var gdraft=null,gconfirm=false,pendImp=null,csvText='';
+function gstart(){if(gdraft)return;gdraft={};PL.forEach(function(p){gdraft[p.id]={a:S.goals[p.id].a,r:S.goals[p.id].r,e:S.goals[p.id].e}})}
+function gchanges(){var o=[];if(!gdraft)return o;PL.forEach(function(p){K.forEach(function(k,i){var a=+S.goals[p.id][k],b=gdraft[p.id][k]===''?0:+gdraft[p.id][k];if(a!==b)o.push({n:nm(p,i),a:a,b:b})})});return o}
+function goals(){
+ var locked=!gdraft,dis=locked?' disabled':'',ch=gchanges(),h='';
+ if(msg)h+='<div class="panel">'+esc(msg)+'</div>';
+ if(gconfirm&&gdraft&&ch.length)h+='<div class="panel" role="alertdialog" style="border-color:var(--near)"><h2>'+T('Are you sure you want to change these targets?','目標を変更してもよろしいですか？')+'</h2><p class="sub" style="margin:0 0 8px">'+T('Results will be recalculated with the new targets.','結果は新しい目標で再計算されます。')+'</p><ul class="ins">'+ch.map(function(c){return '<li>'+esc(c.n)+': '+pc(c.a)+' → '+pc(c.b)+'</li>'}).join('')+'</ul><div class="btns"><button class="btn" data-act="gconfirm">'+T('Yes, change targets','はい、目標を変更します')+'</button><button class="btn alt" data-act="gcancel">'+T('No, keep editing','いいえ、編集を続けます')+'</button></div></div>';
+ h+='<div class="panel"><h2>'+T('Growth targets','成長目標')+(locked?' <span class="pill hit">'+T('Saved','保存済み')+'</span>':'')+'</h2><p class="sub" style="margin:0 0 10px">'+T('Type the growth you want, in percent, between the two periods you compare. For example, 5 means you want 5% more than the earlier period. Longer comparisons usually need bigger targets.','比較する2つの期間の間で希望する成長率を、パーセントで入力してください。たとえば5は、前の期間より5%増やしたいという意味です。長い期間の比較では、通常はより大きな目標が必要です。')+' '+(locked?T('Targets are locked. Click Edit targets to change them.','目標はロックされています。変更するには「目標を編集」を押してください。'):T('Click Save targets when you finish. Nothing changes until you confirm.','入力が終わったら「目標を保存」を押してください。確認するまで変更されません。'))+'</p><div class="scroll"><table><thead><tr><th>'+T('Platform','プラットフォーム')+'</th>'+K.map(function(k){return '<th>'+KN(k)+' (%)</th>'}).join('')+'</tr></thead><tbody>';
+ PL.forEach(function(p){
+  h+='<tr><td><span class="dot" style="background:'+p.c+'"></span><span class="pl">'+N(p.name)+'</span></td>';
+  K.forEach(function(k,i){h+='<td><input type="number" step="0.5"'+dis+' aria-label="'+esc(nm(p,i))+' (%)" data-goal="'+p.id+'|'+k+'" value="'+(gdraft?gdraft[p.id][k]:S.goals[p.id][k])+'"><div class="sub" style="font-size:12px;margin:2px 0 0">'+esc(N(p.lab[i]))+'</div></td>'});
+  h+='</tr>'});
+ return h+'</tbody></table></div></div><div class="btns">'+(locked?'<button class="btn" data-act="gedit">'+T('Edit targets','目標を編集')+'</button>':'<button class="btn" data-act="gsave">'+T('Save targets','目標を保存')+'</button><button class="btn alt" data-act="gdiscard">'+T('Discard changes','変更を破棄')+'</button>')+'</div>';
+}
+function impPlan(rows){var rep=[],nw=0;rows.forEach(function(x){var old=S.data[x.m]&&S.data[x.m][x.id],has=old&&K.some(function(k){return old[k]!==undefined&&old[k]!==''&&old[k]!==null});
+ if(has){if(K.some(function(k){var a=(old[k]===''||old[k]==null)?null:+old[k],b=x.v[k]===''?null:+x.v[k];return a!==b}))rep.push(x)}else nw++});
+ return {nw:nw,rep:rep}}
+function impConfirm(){
+ if(!pendImp)return '';
+ var pl=impPlan(pendImp),n=pendImp.length;
+ var h='<div class="panel" role="alertdialog" style="border-color:var(--near)"><h2>'+(pl.rep.length?T('Are you sure you want to import? Saved numbers will be replaced.','インポートしてもよろしいですか？保存済みの数値が置き換えられます。'):T('Import these rows?','この行をインポートしますか？'))+'</h2><p class="sub" style="margin:0 0 8px">'+T(n+' rows found: '+pl.nw+' new, '+pl.rep.length+' will replace saved numbers.',n+'行が見つかりました：新規'+pl.nw+'行、保存済みの数値を置き換える行'+pl.rep.length+'行。')+'</p>';
+ if(pl.rep.length)h+='<ul class="ins">'+pl.rep.slice(0,12).map(function(x){var p=PL.filter(function(q){return q.id===x.id})[0],o=S.data[x.m][x.id];return '<li>'+esc(mn(x.m))+' · '+esc(N(p.name))+': '+K.map(function(k){return f(o[k]===''||o[k]==null?null:+o[k])+' → '+f(x.v[k]===''?null:+x.v[k])}).join(' / ')+'</li>'}).join('')+(pl.rep.length>12?'<li>'+T('and '+(pl.rep.length-12)+' more','ほか'+(pl.rep.length-12)+'行')+'</li>':'')+'</ul>';
+ return h+'<div class="btns"><button class="btn" data-act="confirm-import">'+T('Yes, import','はい、インポートします')+'</button><button class="btn alt" data-act="cancel-import">'+T('No, cancel','いいえ、キャンセル')+'</button></div></div>';
+}
+function dataTab(){
+ return impConfirm()+'<div class="panel"><h2>'+T('Import and export','インポートとエクスポート')+'</h2><p class="sub" style="margin:0 0 8px">'+T('Paste one row per platform per month: ','プラットフォームごと・月ごとに1行で貼り付けます：')+'<code>month,platform,audience,reach,engagement</code>. '+T('Example: ','例：')+'<code>2026-11,Instagram,12400,88000,5300</code>. '+T('Platforms: Website, Facebook, Instagram, X, YouTube.','プラットフォーム名：Website（ウェブサイト）、Facebook、Instagram、X、YouTube。')+'</p><textarea id="csv" aria-label="CSV" spellcheck="false">'+esc(csvText)+'</textarea><div class="btns"><button class="btn" data-act="import">'+T('Import pasted rows','貼り付けた行をインポート')+'</button><button class="btn alt" data-act="export">'+T('Show all data as CSV','全データをCSVで表示')+'</button><button class="btn alt" data-act="sample">'+T('Load sample data','サンプルデータを読み込む')+'</button><button class="btn alt" data-act="clear">'+(clearArm?T('Click again to delete everything','もう一度押すとすべて削除します'):T('Delete all data','すべてのデータを削除'))+'</button></div><div class="msg" id="msg">'+esc(msg)+'</div></div>';
+}
+function render(){
+ if(draft&&draft.month!==S.month){draft=null;confirming=false}
+ document.documentElement.lang=L;
+ document.getElementById('h1').textContent=T('PR monthly performance tracker','PR月次パフォーマンストラッカー');
+ document.getElementById('sub').textContent=T('Website, Facebook, Instagram, X and YouTube. Pick any two periods and see how much each one grew.','ウェブサイト、Facebook、Instagram、X、YouTube。任意の2つの期間を選んで、成長率を確認できます。');
+  document.getElementById('lblMonth').textContent=T('Latest month','最新の月');
+ var lg=document.getElementById('lang');lg.setAttribute('aria-label',T('Language','言語'));Array.prototype.forEach.call(lg.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.dataset.lang===L)});
+ document.getElementById('month').value=S.month;
+ var nl=[T('Results','結果'),T('Enter numbers','数値を入力'),T('Targets','目標'),T('Import and export','インポート／エクスポート')];
+ Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b,i){b.textContent=nl[i];b.setAttribute('aria-selected',b.dataset.tab===tab)});
+ document.getElementById('view').innerHTML=tab==='dash'?dash():tab==='enter'?enter():tab==='goals'?goals():dataTab();
+}
+function csvOut(){
+ var rows=['month,platform,audience,reach,engagement'];
+ Object.keys(S.data).sort().forEach(function(m){PL.forEach(function(p){var d=S.data[m][p.id];if(d&&K.some(function(k){return d[k]!==undefined&&d[k]!==''}))rows.push([m,p.name[0]].concat(K.map(function(k){return d[k]===undefined?'':d[k]})).join(','))})});
+ return rows.join('\n');
+}
+function csvParse(t){
+ var o=[];t.split(/\r?\n/).forEach(function(l){
+  var c=l.split(',').map(function(s){return s.trim()});if(c.length<5||!/^\d{4}-\d{2}$/.test(c[0]))return;
+  var k=c[1].toLowerCase(),p=PL.filter(function(x){return x.id===k||x.name[0].toLowerCase()===k||x.name[1].toLowerCase()===k})[0];if(!p)return;
+  o.push({m:c[0],id:p.id,v:{a:c[2]===''?'':+c[2],r:c[3]===''?'':+c[3],e:c[4]===''?'':+c[4]}})});
+ return o;
+}
+function sample(){
+ var base={web:[42000,118000,16500],fb:[21500,64000,4100],ig:[15800,71000,6200],x:[9800,152000,3300],yt:[6400,48000,2100]};
+ var gro={web:[1.04,1.06,1.08],fb:[1.02,1.03,1.01],ig:[1.07,1.09,1.06],x:[1.01,0.99,1.03],yt:[1.05,1.1,1.04]};
+ for(var i=0;i<11;i++){var m='2026-'+String(i+1).padStart(2,'0');S.data[m]=S.data[m]||{};
+  PL.forEach(function(p){S.data[m][p.id]={};K.forEach(function(k,j){S.data[m][p.id][k]=Math.round(base[p.id][j]*Math.pow(gro[p.id][j],i)*(1+(((i*7+j*3+p.id.length)%5)-2)*0.012))})})}
+ S.notes['2026-10']=T('Product launch press event on the 14th.','14日に新製品発表のプレスイベントを開催。');S.notes['2026-11']=T('Quiet month after the launch. No paid campaigns.','発表後の落ち着いた月。有料キャンペーンなし。');
+}
+
+document.addEventListener('click',function(e){
+ var t=e.target.closest('[data-tab],[data-act]');if(!t)return;
+ if(t.dataset.tab){tab=t.dataset.tab;msg='';clearArm=false;pendImp=null;render();return}
+ var a=t.dataset.act;
+ if(a==='tab-enter'){tab='enter';render();return}
+ if(a==='lang'){L=t.dataset.lang;S.lang=L;msg='';save();render();return}
+ if(a==='edit'){msg='';startDraft();render();return}
+ if(a==='discard'){msg='';draft=null;confirming=false;render();return}
+ if(a==='cancel-confirm'){confirming=false;render();return}
+ if(a==='save'){startDraft();if(changes().length){msg='';confirming=true}else{msg=T('No changes to save.','保存する変更はありません。');draft=hasSaved(S.month)?null:draft}render();return}
+ if(a==='confirm-save'){var M=S.month;S.data[M]=S.data[M]||{};PL.forEach(function(p){S.data[M][p.id]=JSON.parse(JSON.stringify(draft.vals[p.id]))});if(draft.note)S.notes[M]=draft.note;else delete S.notes[M];save();draft=null;confirming=false;msg=T('Saved.','保存しました。');render();return}
+ if(a==='sample'){pendImp=null;draft=null;confirming=false;sample();S.month='2026-11';S.cmp.preset='m1';save();tab='dash';render();return}
+ if(a==='export'){document.getElementById('csv').value=csvOut();document.getElementById('msg').textContent=T('Copy this text to keep a backup.','このテキストをコピーしてバックアップとして保管してください。');return}
+ if(a==='import'){msg='';csvText=document.getElementById('csv').value;var rows=csvParse(csvText);if(!rows.length){msg=T('No valid rows found. Check the column order and the YYYY-MM month format.','有効な行が見つかりません。列の順番と、YYYY-MM形式の月を確認してください。');pendImp=null}else pendImp=rows;render();return}
+ if(a==='cancel-import'){pendImp=null;render();return}
+ if(a==='confirm-import'){draft=null;confirming=false;pendImp.forEach(function(x){S.data[x.m]=S.data[x.m]||{};S.data[x.m][x.id]=x.v});var c=pendImp.length;pendImp=null;csvText='';save();msg=T(c+' rows imported.',c+'行をインポートしました。');render();return}
+ if(a==='gedit'){msg='';gstart();render();return}
+ if(a==='gdiscard'){msg='';gdraft=null;gconfirm=false;render();return}
+ if(a==='gcancel'){gconfirm=false;render();return}
+ if(a==='gsave'){gstart();if(gchanges().length){msg='';gconfirm=true}else{msg=T('No changes to save.','保存する変更はありません。');gdraft=null}render();return}
+ if(a==='gconfirm'){PL.forEach(function(p){K.forEach(function(k){var v=gdraft[p.id][k];S.goals[p.id][k]=v===''?0:+v})});save();gdraft=null;gconfirm=false;msg=T('Targets saved.','目標を保存しました。');render();return}
+ if(a==='clear'){if(!clearArm){clearArm=true;render();return}S.data={};S.notes={};pendImp=null;draft=null;confirming=false;save();clearArm=false;msg=T('All monthly data and notes deleted. Targets were kept.','すべての月次データとメモを削除しました。目標は残っています。');render()}
+});
+document.addEventListener('input',function(e){
+ var t=e.target;
+ if(t.dataset.in){var q=t.dataset.in.split('|');startDraft();draft.vals[q[0]][q[1]]=t.value===''?'':+t.value}
+ else if(t.dataset.goal){var g=t.dataset.goal.split('|');gstart();gdraft[g[0]][g[1]]=t.value===''?'':+t.value}
+ else if(t.dataset.note){startDraft();draft.note=t.value}
+});
+document.addEventListener('change',function(e){
+ var t=e.target;
+ if(t.id==='month'){if(draft&&changes().length){tab='enter';msg=T('You have unsaved changes. Save or discard them before changing the month.','未保存の変更があります。月を変更する前に保存または破棄してください。');render();return}if(t.value){S.month=t.value;draft=null;confirming=false;msg='';render()}}
+ 
+ else if(t.id==='preset'){var p=per();S.cmp.preset=t.value;if(t.value==='custom')S.cmp.c=[p.a[0],p.a[1],p.b[0],p.b[1]];save();render()}
+ else if(t.dataset.c!==undefined){S.cmp.c[+t.dataset.c]=t.value;save();render()}
+});
+
+load();
+L=S.lang||((navigator.language||'').slice(0,2)==='ja'?'ja':'en');
+(function(){var ks=Object.keys(S.data).sort();var d=new Date();d.setMonth(d.getMonth()-1);
+ S.month=ks.length?ks[ks.length-1]:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+ if(!ks.length)tab='enter';render()})();
+</script>
+</body>
+</html>
