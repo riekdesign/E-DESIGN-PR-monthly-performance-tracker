@@ -66,6 +66,12 @@ textarea#csv{min-height:150px;font-family:ui-monospace,Menlo,Consolas,monospace;
 select{text-overflow:ellipsis}
 @media (max-width:560px){.bars .row{grid-template-columns:90px 1fr 64px}.say{font-size:17px}h1{font-size:22px}.wrap{padding:16px 12px 48px}header{flex-direction:column;align-items:stretch}.hd{width:100%;align-items:stretch}.hd .lang{align-self:flex-end}.hd label.f{width:100%}.ctl{flex-direction:column;align-items:stretch}.ctl label.f{flex:none;width:100%}.panel{padding:12px}.btns .btn{flex:1 1 auto}}
 @media (prefers-reduced-motion:no-preference){.fill{transition:width .4s}}
+html,body{max-width:100%;overflow-x:hidden}
+.panel *,code,.say,.sub,li,dd,p{overflow-wrap:anywhere}
+code{word-break:break-all}
+.scroll,.scroll *{overflow-wrap:normal}
+.hd label.f,.hd input[type=month]{min-width:0;max-width:100%}
+@media (max-width:560px){.wrap{padding-top:calc(env(safe-area-inset-top,0px) + 40px)}.hd input[type=month]{width:100%;display:block}.hd .lang{margin-top:2px}}
 @media print{:root{--bg:#fff;--panel:#fff;--ink:#14213D;--mute:#5B6678;--line:#D5DAE1;--hit:#237A4B;--hitbg:#DDF1E5;--near:#8A5A00;--nearbg:#FBEBC8;--miss:#B23A26;--missbg:#F9DDD7;--none:#6B7385;--nonebg:#E4E8EE}nav,.noprint,.hd{display:none}.panel{break-inside:avoid}}
 </style>
 </head>
