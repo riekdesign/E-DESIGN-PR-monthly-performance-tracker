@@ -73,19 +73,19 @@ code{word-break:break-all}
 .hd label.f,.hd input[type=month]{min-width:0;max-width:100%}
 @media (max-width:560px){.wrap{padding-top:calc(env(safe-area-inset-top,0px) + 40px)}.hd input[type=month]{width:100%;display:block}.hd .lang{margin-top:2px}}
 header>*,.hd,.hd>*{min-width:0;max-width:100%}
-input[type=month]{-webkit-appearance:none;appearance:none;min-height:38px;min-width:0;max-width:100%;box-sizing:border-box}
-input[type=month]::-webkit-date-and-time-value{text-align:left;min-width:0}
-@media (max-width:560px){header>div,.hd{width:100%}.hd input[type=month],.ctl input[type=month]{width:100%;display:block}}
+.mp{display:flex;gap:6px}
+.mp select{flex:1 1 0;min-width:0}
+@media (max-width:560px){header>div,.hd{width:100%}.mp{width:100%}}
 @media print{:root{--bg:#fff;--panel:#fff;--ink:#14213D;--mute:#5B6678;--line:#D5DAE1;--hit:#237A4B;--hitbg:#DDF1E5;--near:#8A5A00;--nearbg:#FBEBC8;--miss:#B23A26;--missbg:#F9DDD7;--none:#6B7385;--nonebg:#E4E8EE}nav,.noprint,.hd{display:none}.panel{break-inside:avoid}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-<div><div class="brand">E-DESIGN</div><h1 id="h1"></h1><p class="sub" id="sub"></p></div>
+<div><div class="brand">E-DESIGN</div><h1 id="h1"></h1><p class="sub" id="sub"></p><p class="sub" id="sync" style="font-size:12px;margin:4px 0 0"></p></div>
 <div class="hd">
 <div class="lang" id="lang" role="group"><button data-act="lang" data-lang="en">ENG</button><button data-act="lang" data-lang="ja">JP</button></div>
-<label class="f"><span id="lblMonth"></span><input type="month" id="month"></label>
+<label class="f"><span id="lblMonth"></span><div id="monthBox"></div></label>
 </div>
 </header>
 <nav role="tablist" id="tabs">
@@ -112,13 +112,20 @@ var S={data:{},goals:{},notes:{},month:'',lang:'',cmp:{preset:'m1',c:['','','','
 PL.forEach(function(p){S.goals[p.id]={a:5,r:5,e:5}});
 
 function load(){try{var j=localStorage.getItem('pr-tracker-v2')||localStorage.getItem('pr-tracker-v1');if(j){var o=JSON.parse(j);if(o&&o.data){S.data=o.data;if(o.notes)S.notes=o.notes;if(o.cmp)S.cmp=o.cmp;if(o.lang)S.lang=o.lang;if(o.goals)PL.forEach(function(p){if(o.goals[p.id])S.goals[p.id]=o.goals[p.id]})}}}catch(e){}}
-function save(){try{localStorage.setItem('pr-tracker-v2',JSON.stringify({data:S.data,goals:S.goals,notes:S.notes,cmp:S.cmp,lang:S.lang}))}catch(e){}}
+function save(){try{localStorage.setItem('pr-tracker-v2',JSON.stringify(remote?{data:{},goals:{},notes:{},cmp:S.cmp,lang:S.lang}:{data:S.data,goals:S.goals,notes:S.notes,cmp:S.cmp,lang:S.lang}))}catch(e){}
+ if(remote)push()}
 function add(m,n){var y=+m.slice(0,4),o=+m.slice(5,7)-1+n;y+=Math.floor(o/12);o=((o%12)+12)%12;return y+'-'+String(o+1).padStart(2,'0')}
 function rng(f,t){var o=[],m=f;if(!f||!t)return o;while(m<=t&&o.length<120){o.push(m);m=add(m,1)}return o}
 function loc(){return L==='ja'?'ja-JP':'en-US'}
 function mn(m){return new Date(+m.slice(0,4),+m.slice(5,7)-1,1).toLocaleString(loc(),{month:'short',year:'numeric'})}
 function pn(r){return r[0]===r[1]?mn(r[0]):mn(r[0])+T(' to ',' ～ ')+mn(r[1])}
 function nm(p,i){return L==='ja'?N(p.name)+'の'+N(p.lab[i]):N(p.name)+' '+N(p.lab[i]).toLowerCase()}
+function mp(key,val){
+ var now=new Date().getFullYear(),y=val?+val.slice(0,4):now,m=val?val.slice(5,7):'',y0=Math.min(2020,y),y1=Math.max(now+1,y),ys='',ms='';
+ for(var i=y0;i<=y1;i++)ys+='<option value="'+i+'"'+(i===y?' selected':'')+'>'+(L==='ja'?i+'年':i)+'</option>';
+ for(var j=1;j<=12;j++){var v=String(j).padStart(2,'0');ms+='<option value="'+v+'"'+(v===m?' selected':'')+'>'+(L==='ja'?j+'月':new Date(2000,j-1,1).toLocaleString('en-US',{month:'short'}))+'</option>'}
+ return '<div class="mp" data-mp="'+key+'"><select aria-label="'+T('Year','年')+'" data-part="y">'+ys+'</select><select aria-label="'+T('Month','月')+'" data-part="m">'+ms+'</select></div>';
+}
 function per(){var M=S.month,c=S.cmp,x=c.preset;
  if(x==='custom')return {a:[c.c[0],c.c[1]],b:[c.c[2],c.c[3]]};
  if(x==='m1')return {a:[add(M,-1),add(M,-1)],b:[M,M]};
@@ -174,10 +181,10 @@ function dash(){
  var r=calc(),P=r.P,h='';
  var pre=[['m1',T('This month with last month','今月と先月')],['m3',T('Last 3 months with the 3 months before','直近3か月とその前の3か月')],['m6',T('Last 6 months with the 6 months before','直近6か月とその前の6か月')],['yoy',T('This month with the same month last year','今月と昨年の同じ月')],['custom',T('Choose my own periods','期間を自分で選ぶ')]];
  var sel='<div class="panel noprint"><div class="ctl"><label class="f">'+T('Compare','比較')+'<select id="preset">'+pre.map(function(o){return '<option value="'+o[0]+'"'+(S.cmp.preset===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select></label>';
- if(S.cmp.preset==='custom')sel+=[T('Earlier period: from','前の期間：開始'),T('to','終了'),T('Later period: from','後の期間：開始'),T('to','終了')].map(function(l,i){return '<label class="f">'+l+'<input type="month" data-c="'+i+'" value="'+esc(S.cmp.c[i])+'"></label>'}).join('');
+ if(S.cmp.preset==='custom')sel+=[T('Earlier period: from','前の期間：開始'),T('to','終了'),T('Later period: from','後の期間：開始'),T('to','終了')].map(function(l,i){return '<label class="f">'+l+mp('c'+i,S.cmp.c[i])+'</label>'}).join('');
  sel+='</div><p class="sub" style="margin-top:8px">'+T('Growth means how much the later period went up or down compared with the earlier one. “This month” is the Latest month at the top of the page.','成長率とは、後の期間が前の期間と比べてどれだけ増減したかを表します。「今月」はページ上部の「最新の月」で選んだ月です。')+'</p></div>';
  h+=sel;
- if(!r.tot){return h+'<div class="panel"><h2>'+T('Nothing to compare yet','まだ比較できるデータがありません')+'</h2><p class="empty">'+T('Both periods need numbers: ','両方の期間に数値が必要です：')+'<b>'+pn(P.a)+'</b> / <b>'+pn(P.b)+'</b></p><ol class="st"><li>'+T('Open <b>Enter numbers</b> and type in each month’s figures from your dashboards.','<b>数値を入力</b>を開き、各ダッシュボードの月ごとの数値を入力します。')+'</li><li>'+T('Open <b>Targets</b> and set how much growth you want.','<b>目標</b>を開き、希望する成長率を設定します。')+'</li><li>'+T('Come back here, choose the periods to compare, and read the results.','ここに戻って比較する期間を選び、結果を確認します。')+'</li></ol><div class="btns"><button class="btn" data-act="tab-enter">'+T('Enter numbers','数値を入力')+'</button><button class="btn alt" data-act="sample">'+T('See an example with sample data','サンプルデータで見てみる')+'</button></div></div>'}
+ if(!r.tot){return h+'<div class="panel"><h2>'+T('Nothing to compare yet','まだ比較できるデータがありません')+'</h2><p class="empty">'+T('Both periods need numbers: ','両方の期間に数値が必要です：')+'<b>'+pn(P.a)+'</b> / <b>'+pn(P.b)+'</b></p><ol class="st"><li>'+T('Open <b>Enter numbers</b> and type in each month’s figures from your dashboards.','<b>数値を入力</b>を開き、各ダッシュボードの月ごとの数値を入力します。')+'</li><li>'+T('Open <b>Targets</b> and set how much growth you want.','<b>目標</b>を開き、希望する成長率を設定します。')+'</li><li>'+T('Come back here, choose the periods to compare, and read the results.','ここに戻って比較する期間を選び、結果を確認します。')+'</li></ol><div class="btns"><button class="btn" data-act="tab-enter">'+T('Enter numbers','数値を入力')+'</button>'+(remote?'':'<button class="btn alt" data-act="sample">'+T('See an example with sample data','サンプルデータで見てみる')+'</button>')+'</div></div>'}
  var up=r.all>=0;
  h+='<div class="panel"><p class="say">'+(L==='ja'?'<b>'+pn(P.b)+'</b>を<b>'+pn(P.a)+'</b>と比べると、全チャネルの平均は<b>'+Math.abs(r.all).toFixed(1)+'%'+(up?'成長':'減少')+'</b>しました。<b>'+r.tot+'件中'+r.hit+'件</b>の目標を達成しました。':'Comparing <b>'+pn(P.b)+'</b> with <b>'+pn(P.a)+'</b>, your channels on average <b>'+(up?'grew':'shrank')+' '+Math.abs(r.all).toFixed(1)+'%</b>. <b>'+r.hit+' of '+r.tot+'</b> targets were reached.')+'</p></div>';
  var mx=10;r.rows.forEach(function(x){if(x.avg!==null)mx=Math.max(mx,x.avg);mx=Math.max(mx,x.tg)});mx*=1.15;
@@ -260,7 +267,7 @@ function impConfirm(){
  return h+'<div class="btns"><button class="btn" data-act="confirm-import">'+T('Yes, import','はい、インポートします')+'</button><button class="btn alt" data-act="cancel-import">'+T('No, cancel','いいえ、キャンセル')+'</button></div></div>';
 }
 function dataTab(){
- return impConfirm()+'<div class="panel"><h2>'+T('Import and export','インポートとエクスポート')+'</h2><p class="sub" style="margin:0 0 8px">'+T('Paste one row per platform per month: ','プラットフォームごと・月ごとに1行で貼り付けます：')+'<code>month,platform,audience,reach,engagement</code>. '+T('Example: ','例：')+'<code>2026-11,Instagram,12400,88000,5300</code>. '+T('Platforms: Website, Facebook, Instagram, X, YouTube.','プラットフォーム名：Website（ウェブサイト）、Facebook、Instagram、X、YouTube。')+'</p><textarea id="csv" aria-label="CSV" spellcheck="false">'+esc(csvText)+'</textarea><div class="btns"><button class="btn" data-act="import">'+T('Import pasted rows','貼り付けた行をインポート')+'</button><button class="btn alt" data-act="export">'+T('Show all data as CSV','全データをCSVで表示')+'</button><button class="btn alt" data-act="sample">'+T('Load sample data','サンプルデータを読み込む')+'</button><button class="btn alt" data-act="clear">'+(clearArm?T('Click again to delete everything','もう一度押すとすべて削除します'):T('Delete all data','すべてのデータを削除'))+'</button></div><div class="msg" id="msg">'+esc(msg)+'</div></div>';
+ return impConfirm()+'<div class="panel"><h2>'+T('Import and export','インポートとエクスポート')+'</h2><p class="sub" style="margin:0 0 8px">'+T('Paste one row per platform per month: ','プラットフォームごと・月ごとに1行で貼り付けます：')+'<code>month,platform,audience,reach,engagement</code>. '+T('Example: ','例：')+'<code>2026-11,Instagram,12400,88000,5300</code>. '+T('Platforms: Website, Facebook, Instagram, X, YouTube.','プラットフォーム名：Website（ウェブサイト）、Facebook、Instagram、X、YouTube。')+'</p><textarea id="csv" aria-label="CSV" spellcheck="false">'+esc(csvText)+'</textarea><div class="btns"><button class="btn" data-act="import">'+T('Import pasted rows','貼り付けた行をインポート')+'</button><button class="btn alt" data-act="export">'+T('Show all data as CSV','全データをCSVで表示')+'</button>'+(remote?'':'<button class="btn alt" data-act="sample">'+T('Load sample data','サンプルデータを読み込む')+'</button>')+'<button class="btn alt" data-act="clear">'+(clearArm?T('Click again to delete everything','もう一度押すとすべて削除します'):T('Delete all data','すべてのデータを削除'))+'</button></div><div class="msg" id="msg">'+esc(msg)+'</div></div>';
 }
 function render(){
  if(draft&&draft.month!==S.month){draft=null;confirming=false}
@@ -269,7 +276,7 @@ function render(){
  document.getElementById('sub').textContent=T('Website, Facebook, Instagram, X and YouTube. Pick any two periods and see how much each one grew.','ウェブサイト、Facebook、Instagram、X、YouTube。任意の2つの期間を選んで、成長率を確認できます。');
   document.getElementById('lblMonth').textContent=T('Latest month','最新の月');
  var lg=document.getElementById('lang');lg.setAttribute('aria-label',T('Language','言語'));Array.prototype.forEach.call(lg.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',b.dataset.lang===L)});
- document.getElementById('month').value=S.month;
+ document.getElementById('monthBox').innerHTML=mp('main',S.month);
  var nl=[T('Results','結果'),T('Enter numbers','数値を入力'),T('Targets','目標'),T('Import and export','インポート／エクスポート')];
  Array.prototype.forEach.call(document.querySelectorAll('#tabs button'),function(b,i){b.textContent=nl[i];b.setAttribute('aria-selected',b.dataset.tab===tab)});
  document.getElementById('view').innerHTML=tab==='dash'?dash():tab==='enter'?enter():tab==='goals'?goals():dataTab();
@@ -294,6 +301,38 @@ function sample(){
  S.notes['2026-10']=T('Product launch press event on the 14th.','14日に新製品発表のプレスイベントを開催。');S.notes['2026-11']=T('Quiet month after the launch. No paid campaigns.','発表後の落ち着いた月。有料キャンペーンなし。');
 }
 
+var remote=!!(window.google&&google.script&&google.script.run),base={data:{},notes:{},goals:{}},oldBase=null,queue=[],busy=false,firstPull=true;
+function cp(o){return JSON.parse(JSON.stringify(o))}
+function setSync(t){var e=document.getElementById('sync');if(e)e.textContent=t}
+function push(){
+ var jobs=[],ms={};
+ Object.keys(S.data).concat(Object.keys(base.data),Object.keys(S.notes),Object.keys(base.notes)).forEach(function(m){ms[m]=1});
+ Object.keys(ms).forEach(function(m){
+  if(JSON.stringify([S.data[m]||null,S.notes[m]||''])!==JSON.stringify([base.data[m]||null,base.notes[m]||'']))jobs.push(['saveMonth',m,JSON.stringify(S.data[m]||null),S.notes[m]||'']);
+ });
+ if(JSON.stringify(S.goals)!==JSON.stringify(base.goals))jobs.push(['saveGoals',JSON.stringify(S.goals)]);
+ if(!jobs.length)return;
+ oldBase=base;base={data:cp(S.data),notes:cp(S.notes),goals:cp(S.goals)};
+ queue=queue.concat(jobs);next();
+}
+function next(){
+ if(busy||!queue.length)return;
+ busy=true;setSync(T('Saving…','保存中…'));
+ var j=queue.shift(),r=google.script.run.withSuccessHandler(function(){busy=false;if(queue.length)next();else setSync(T('Saved to the shared Google Sheet.','共有のGoogleスプレッドシートに保存しました。'))}).withFailureHandler(function(){busy=false;queue=[];if(oldBase)base=oldBase;setSync(T('Could not save. Check your connection and save again.','保存できませんでした。接続を確認して、もう一度保存してください。'))});
+ r[j[0]].apply(r,j.slice(1));
+}
+function pull(){
+ if(!remote||busy||queue.length)return;
+ google.script.run.withSuccessHandler(function(js){
+  var o=JSON.parse(js);
+  if(draft||gdraft||pendImp)return;
+  S.data=o.data;S.notes=o.notes;PL.forEach(function(p){if(o.goals[p.id])S.goals[p.id]=o.goals[p.id]});
+  base={data:cp(S.data),notes:cp(S.notes),goals:cp(S.goals)};
+  if(firstPull){firstPull=false;var ks=Object.keys(S.data).sort();if(ks.length){S.month=ks[ks.length-1];tab='dash'}}
+  setSync(T('Shared data loaded.','共有データを読み込みました。'));render();
+ }).withFailureHandler(function(){setSync(T('Could not load the shared data.','共有データを読み込めませんでした。'))}).loadAll();
+}
+document.addEventListener('visibilitychange',function(){if(!document.hidden)pull()});
 document.addEventListener('click',function(e){
  var t=e.target.closest('[data-tab],[data-act]');if(!t)return;
  if(t.dataset.tab){tab=t.dataset.tab;msg='';clearArm=false;pendImp=null;render();return}
@@ -325,17 +364,22 @@ document.addEventListener('input',function(e){
 });
 document.addEventListener('change',function(e){
  var t=e.target;
- if(t.id==='month'){if(draft&&changes().length){tab='enter';msg=T('You have unsaved changes. Save or discard them before changing the month.','未保存の変更があります。月を変更する前に保存または破棄してください。');render();return}if(t.value){S.month=t.value;draft=null;confirming=false;msg='';render()}}
- 
+ var box=t.closest('.mp');
+ if(box){var key=box.dataset.mp,v=box.querySelector('[data-part=y]').value+'-'+box.querySelector('[data-part=m]').value;
+  if(key==='main'){if(draft&&changes().length){tab='enter';msg=T('You have unsaved changes. Save or discard them before changing the month.','未保存の変更があります。月を変更する前に保存または破棄してください。');render();return}S.month=v;draft=null;confirming=false;msg='';render()}
+  else{S.cmp.c[+key.slice(1)]=v;save();render()}
+ }
  else if(t.id==='preset'){var p=per();S.cmp.preset=t.value;if(t.value==='custom')S.cmp.c=[p.a[0],p.a[1],p.b[0],p.b[1]];save();render()}
- else if(t.dataset.c!==undefined){S.cmp.c[+t.dataset.c]=t.value;save();render()}
+ 
 });
 
 load();
+if(remote){S.data={};S.notes={};PL.forEach(function(p){S.goals[p.id]={a:5,r:5,e:5}})}
 L=S.lang||((navigator.language||'').slice(0,2)==='ja'?'ja':'en');
 (function(){var ks=Object.keys(S.data).sort();var d=new Date();d.setMonth(d.getMonth()-1);
  S.month=ks.length?ks[ks.length-1]:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
  if(!ks.length)tab='enter';render()})();
+if(remote){setSync(T('Loading shared data…','共有データを読み込み中…'));pull()}
 </script>
 </body>
 </html>
